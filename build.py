@@ -1,4 +1,4 @@
-"""Makes Minecraftio.exe with the compiler every Windows has.   python build.py out.exe [version]"""
+"""Makes Smeltio.exe with the compiler every Windows has.   python build.py out.exe [version]"""
 import hashlib
 import subprocess
 import sys

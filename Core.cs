@@ -39,7 +39,7 @@ class Official
 partial class Core
 {
     // VERSION comes from build.py: publishing raises it by itself when the launcher has changed.
-    const string PROFILE = "minecraftio";
+    const string PROFILE = "smeltio", FORMER = "minecraftio"; // what this was called in its first two updates
     static readonly string[] FOLDERS = { "mods", "config", "shaderpacks", "resourcepacks" };
 
     public readonly string Home, Game, Cache;
@@ -51,12 +51,22 @@ partial class Core
     public Core()
     {
         ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
-        Home = Path.GetFullPath(Environment.GetEnvironmentVariable("MIO_HOME") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Minecraftio"));
-        source = Environment.GetEnvironmentVariable("MIO_SOURCE") ?? "https://github.com/rebell0w/minecraftio/releases/latest/download/manifest.json";
+        Home = Moved(Path.GetFullPath(Environment.GetEnvironmentVariable("MIO_HOME") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Smeltio")));
+        source = Environment.GetEnvironmentVariable("MIO_SOURCE") ?? "https://github.com/rebell0w/smeltio/releases/latest/download/manifest.json";
         Game = Path.Combine(Home, "game");
         Cache = Path.Combine(Home, "cache");
         Directory.CreateDirectory(Game);
         Directory.CreateDirectory(Cache);
+    }
+
+    /// <summary>Takes the folder from before the new name along, worlds and all. While the game has it open the old place is used once more.</summary>
+    static string Moved(string home)
+    {
+        string old = Path.Combine(Path.GetDirectoryName(home), FORMER);
+        if (Directory.Exists(home) || !Directory.Exists(old)) return home;
+        try { Directory.Move(old, home); return home; }
+        catch (IOException) { return old; }
+        catch (UnauthorizedAccessException) { return old; }
     }
 
     string Own(string name) { return Path.Combine(Home, name); }
@@ -287,10 +297,11 @@ partial class Core
             if (old.Text("lastVersionId") == version && old.Text("gameDir") == Game && old.Text("javaArgs") == java) return;
             throw new Trouble("Close Minecraft's launcher first, then press the button again.");
         }
+        profiles.Remove(FORMER);
         profiles[PROFILE] = new Dictionary<string, object> {
-            { "name", "Minecraftio" }, { "type", "custom" }, { "created", now }, { "lastUsed", now }, { "icon", "Furnace" },
+            { "name", "Smeltio" }, { "type", "custom" }, { "created", now }, { "lastUsed", now }, { "icon", "Furnace" },
             { "lastVersionId", version }, { "gameDir", Game }, { "javaArgs", java } };
-        if (!File.Exists(file + ".before-minecraftio")) File.Copy(file, file + ".before-minecraftio");
+        if (!File.Exists(file + ".before-smeltio")) File.Copy(file, file + ".before-smeltio");
         Write(file, Bag.Json().Serialize(all));
     }
 
@@ -312,7 +323,7 @@ partial class Core
             made.AddRange(new byte[] { 10, 0, 0, 0, 1, 8 });
             made.AddRange(Nbt("ip").Concat(Nbt(address)));
             made.Add(8);
-            made.AddRange(Nbt("name").Concat(Nbt("Minecraftio")));
+            made.AddRange(Nbt("name").Concat(Nbt("Smeltio")));
             made.AddRange(new byte[] { 0, 0 });
             File.WriteAllBytes(file, made.ToArray());
         }
@@ -442,7 +453,7 @@ partial class Core
         var address = new Uri(url);
         if (address.Scheme != "https" && !(address.IsLoopback && Environment.GetEnvironmentVariable("MIO_SOURCE") != null)) throw new InvalidDataException("not a safe address");
         var ask = (HttpWebRequest)WebRequest.Create(address);
-        ask.UserAgent = "Minecraftio/" + VERSION;
+        ask.UserAgent = "Smeltio/" + VERSION;
         ask.Timeout = 15000;
         ask.ReadWriteTimeout = 30000;
         return ask;

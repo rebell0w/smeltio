@@ -1,5 +1,5 @@
 @echo off
-title Minecraftio server
+title Smeltio server
 cd /d "%~dp0"
 python -u host.py
 echo.

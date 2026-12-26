@@ -15,7 +15,7 @@ from pathlib import Path
 import build
 import publish
 
-ROOT = Path(tempfile.mkdtemp(prefix="minecraftio-test-"))
+ROOT = Path(tempfile.mkdtemp(prefix="smeltio-test-"))
 CLIENT, WEB, HOME, MC, SERVER = (ROOT / name for name in ("client", "web", "home", "minecraft", "server"))
 
 
@@ -29,7 +29,7 @@ web = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet,
 threading.Thread(target=web.serve_forever, daemon=True).start()
 URL = f"http://127.0.0.1:{web.server_port}"
 place = publish.Folder(WEB, URL)
-exe = ROOT / "player/Minecraftio.exe"
+exe = ROOT / "player/Smeltio.exe"
 publish.pieces = lambda neoforge, last: {"neoforge": neoforge}  # nothing from the internet in this test
 theirs = []
 
@@ -54,10 +54,10 @@ def send(version, address="", news=""):
     return publish.changes(last, manifest), [f.name for f in files]
 
 
-def start(*args, source=URL + "/latest/manifest.json"):
+def start(*args, source=URL + "/latest/manifest.json", home=HOME):
     env = os.environ | {"MIO_HOME": str(HOME), "MIO_SOURCE": source, "MIO_MINECRAFT": str(MC)}
     code = subprocess.run([str(exe), "--headless", *args], env=env, timeout=60).returncode
-    return code, (HOME / "headless.log").read_text()
+    return code, (home / "headless.log").read_text()
 
 
 def have():
@@ -65,33 +65,40 @@ def have():
     return {p.relative_to(game).as_posix(): p.read_text() for p in game.rglob("*") if p.is_file() and p.name != "servers.dat"}
 
 
+# the folder from before the new name comes along, but not while something in it is open
+OLD = ROOT / "minecraftio"
+put("game/saves/world/level.dat", "my world", OLD)
 # first install
-put("mods/minecraftio-1.jar", "one")
+put("mods/smeltio-1.jar", "one")
 put("mods/sodium+x.jar", "sodium")
 put("config/far.sqlite", "far")
 put("README.txt", "not for the game folder")
 what, up = send("1", news="Hello")
 assert len(what) == 4 and theirs == ["sodium+x.jar"] and not any("sodium" in name for name in up), (what, up)
 exe.parent.mkdir()
-shutil.copy(WEB / "latest/Minecraftio.exe", exe)
+shutil.copy(WEB / "latest/Smeltio.exe", exe)
+with open(OLD / "game/saves/world/level.dat"):
+    assert start(home=OLD)[0] == 0 and not HOME.exists()
 code, log = start()
-assert code == 0 and have() == {"mods/minecraftio-1.jar": "one", "mods/sodium+x.jar": "sodium", "config/far.sqlite": "far"}, log
+assert not OLD.exists() and (HOME / "game/saves/world/level.dat").read_text() == "my world"
+shutil.rmtree(HOME / "game/saves")
+assert code == 0 and have() == {"mods/smeltio-1.jar": "one", "mods/sodium+x.jar": "sodium", "config/far.sqlite": "far"}, log
 
 # an update: one mod replaced, one gone, the player's own things stay, and nothing else goes up again
 put("mods/mine.jar", "my own", HOME / "game")
 put("options.txt", "keys", HOME / "game")
-(CLIENT / "mods/minecraftio-1.jar").unlink()
+(CLIENT / "mods/smeltio-1.jar").unlink()
 (CLIENT / "mods/sodium+x.jar").unlink()
-put("mods/minecraftio-2.jar", "two")
+put("mods/smeltio-2.jar", "two")
 what, up = send("2")
 assert len(up) == 3 and len(theirs) == 1, up  # the mod, the launcher, the manifest
 code, log = start()
-assert code == 0 and have() == {"mods/minecraftio-2.jar": "two", "mods/mine.jar": "my own", "options.txt": "keys", "config/far.sqlite": "far"}, (log, have())
+assert code == 0 and have() == {"mods/smeltio-2.jar": "two", "mods/mine.jar": "my own", "options.txt": "keys", "config/far.sqlite": "far"}, (log, have())
 assert "due False" in start()[1]
 
 # a file somebody broke is found by "Check all files"
-put("mods/minecraftio-2.jar", "xxx", HOME / "game")
-assert start("--all")[0] == 0 and have()["mods/minecraftio-2.jar"] == "two"
+put("mods/smeltio-2.jar", "xxx", HOME / "game")
+assert start("--all")[0] == 0 and have()["mods/smeltio-2.jar"] == "two"
 
 # no connection: what was there still works
 code, log = start(source="http://127.0.0.1:9/manifest.json")
@@ -143,7 +150,7 @@ class Java { static void Main(string[] args) {
 subprocess.run([str(build.NET / "csc.exe"), "/nologo", f"/out:{java}", str(ROOT / "java.cs")], check=True)
 (WEB / "installer.jar").write_text("installer")
 publish.pieces = lambda neoforge, last: {"neoforge": neoforge, "installer": {"url": URL + "/installer.jar", "sha256": publish.digest(WEB / "installer.jar"), "size": 9}}
-(MC / "launcher_profiles_microsoft_store.json").write_text('{"profiles": {"b": {"name": "b"}}}')
+(MC / "launcher_profiles_microsoft_store.json").write_text('{"profiles": {"b": {"name": "b"}, "minecraftio": {"name": "Minecraftio"}}}')
 (MC / "launcher_profiles.json").write_text(json.dumps({"profiles": {"a": {"name": "Größe <1>", "type": "custom"}}, "settings": {"x": [1, True, None, 2.5]}, "version": 3}), "utf-8")
 
 
@@ -167,10 +174,10 @@ send("2", first)
 code, log = start("--prepare")
 assert code == 0 and "server 3/20" in log, log
 text = lambda s: struct.pack(">H", len(s)) + s.encode()
-assert (HOME / "game/servers.dat").read_bytes() == b"\x0a\0\0\x09" + text("servers") + b"\x0a\0\0\0\x01\x08" + text("ip") + text(first) + b"\x08" + text("name") + text("Minecraftio") + b"\0\0"
+assert (HOME / "game/servers.dat").read_bytes() == b"\x0a\0\0\x09" + text("servers") + b"\x0a\0\0\0\x01\x08" + text("ip") + text(first) + b"\x08" + text("name") + text("Smeltio") + b"\0\0"
 kept = json.loads((MC / "launcher_profiles.json").read_text("utf-8"))
-assert set(kept["profiles"]) == {"a", "minecraftio"} and set(json.loads((MC / "launcher_profiles_microsoft_store.json").read_text("utf-8"))["profiles"]) == {"b", "minecraftio"}, kept
-assert kept["settings"] == {"x": [1, True, None, 2.5]} and kept["profiles"]["a"]["name"] == "Größe <1>" and kept["profiles"]["minecraftio"]["gameDir"] == str(HOME / "game"), kept
+assert set(kept["profiles"]) == {"a", "smeltio"} and set(json.loads((MC / "launcher_profiles_microsoft_store.json").read_text("utf-8"))["profiles"]) == {"b", "smeltio"}, kept
+assert kept["settings"] == {"x": [1, True, None, 2.5]} and kept["profiles"]["a"]["name"] == "Größe <1>" and kept["profiles"]["smeltio"]["gameDir"] == str(HOME / "game"), kept
 
 # a NeoForge entry that was there before is the player's own, and stays
 kept["profiles"]["NeoForge"] = {"name": "mine"}
@@ -190,14 +197,14 @@ assert "server 3/20" in log and near.encode() in (HOME / "game/servers.dat").rea
 build.source = real
 
 # the server folder
-for path, words in {"mods/minecraftio-1.jar": "one", "mods/admin.jar": "mine", "world/level.dat": "world", "server.properties": "port"}.items():
+for path, words in {"mods/smeltio-1.jar": "one", "mods/admin.jar": "mine", "world/level.dat": "world", "server.properties": "port"}.items():
     put(path, words, SERVER)
-put("mods/minecraftio-2.jar", "two", ROOT / "pack")
+put("mods/smeltio-2.jar", "two", ROOT / "pack")
 put("config/far.sqlite", "far", ROOT / "pack")
 assert not publish.running(SERVER)
 backup = publish.serve(ROOT / "pack", SERVER, 5)
-assert sorted(p.name for p in (SERVER / "mods").iterdir()) == ["admin.jar", "minecraftio-2.jar"] and (SERVER / "server.properties").read_text() == "port"
-assert (backup / "world/level.dat").read_text() == "world" and (backup / "mods/minecraftio-1.jar").read_text() == "one"
+assert sorted(p.name for p in (SERVER / "mods").iterdir()) == ["admin.jar", "smeltio-2.jar"] and (SERVER / "server.properties").read_text() == "port"
+assert (backup / "world/level.dat").read_text() == "world" and (backup / "mods/smeltio-1.jar").read_text() == "one"
 with open(SERVER / "mods/admin.jar"):
     assert publish.running(SERVER)
 

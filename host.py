@@ -17,7 +17,7 @@ from pathlib import Path
 
 import publish
 
-NAME = "Minecraftio"
+NAME = "Smeltio"
 KIND = "urn:schemas-upnp-org:device:InternetGatewayDevice:1"
 
 

@@ -1,4 +1,4 @@
-# Minecraftio
+# Smeltio
 
 A factory modpack for Minecraft 1.21.1 (NeoForge). An original game: its own story, worlds, creatures and art.
 

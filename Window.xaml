@@ -43,7 +43,7 @@
     <Button x:Name="Close" Style="{StaticResource Quiet}" Width="46" Height="36" AutomationProperties.Name="Close"><Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="#EAF0F6" StrokeThickness="1.4"/></Button>
   </StackPanel>
   <Canvas x:Name="Letters" IsHitTestVisible="False"/>
-  <Image x:Name="name" Width="516" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="42,94,0,0" IsHitTestVisible="False" AutomationProperties.Name="Minecraftio"/>
+  <Image x:Name="name" Width="392" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="42,82,0,0" IsHitTestVisible="False" AutomationProperties.Name="Smeltio"/>
   <TextBlock Text="A factory on a world that fights back." FontSize="17" Foreground="#D9FBF1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="52,194,0,0"/>
   <StackPanel x:Name="News" Width="430" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="52,262,0,0"/>
   <Canvas Height="34" VerticalAlignment="Bottom" Margin="0,0,0,112" Background="#1B2233" ClipToBounds="True" IsHitTestVisible="False"><Image x:Name="belt" Width="1824" Height="32" Stretch="Fill" Canvas.Top="1"/></Canvas>

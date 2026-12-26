@@ -16,8 +16,8 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 
-[assembly: AssemblyTitle("Minecraftio")]
-[assembly: AssemblyProduct("Minecraftio")]
+[assembly: AssemblyTitle("Smeltio")]
+[assembly: AssemblyProduct("Smeltio")]
 [assembly: AssemblyCompany("rebel")]
 
 static class App
@@ -29,7 +29,7 @@ static class App
         if (args.Length == 2 && args[0] == "--shots") { Screen.Shots(args[1]); return 0; }
         string me = Assembly.GetExecutingAssembly().Location;
         bool first;
-        using (new Mutex(true, "MinecraftioLauncher", out first))
+        using (new Mutex(true, "SmeltioLauncher", out first))
         {
             // The one that was replaced may still be on its way out.
             if (!first && !args.Contains("--updated")) return 0;
@@ -117,7 +117,7 @@ class Screen
         Server(null, false);
         if (core == null) return;
 
-        Window.Title = "Minecraftio";
+        Window.Title = "Smeltio";
         Window.Content = new Viewbox { Child = root };
         Window.WindowStyle = WindowStyle.None;
         Window.ResizeMode = ResizeMode.CanMinimize;
@@ -316,7 +316,7 @@ class Screen
             {
                 Official official = await Task.Run(() => core.Prepare(memory));
                 if (official.Exe != null) Process.Start(new ProcessStartInfo(official.Exe, official.Arguments) { UseShellExecute = true });
-                Say("Press Play in the Minecraft window", "Minecraftio is already selected there.", -2);
+                Say("Press Play in the Minecraft window", "Smeltio is already selected there.", -2);
             }
             else if (reached) Say(changed ? "Updated to version " + core.Manifest.Text("version") : "Ready to play", "Version " + core.Manifest.Text("version"), -2);
             else Say("Ready to play", "Updates cannot be reached right now, so this is the version you had.", -2);

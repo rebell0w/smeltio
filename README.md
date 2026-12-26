@@ -1,4 +1,4 @@
-# Minecraftio
+# Smeltio
 
 ![The launcher](art/launcher.png)
 
@@ -10,9 +10,9 @@ A factory modpack for Minecraft 1.21.1. You land on **Verrin** with a pistol, a 
 
 You need Windows and your own Minecraft: Java Edition.
 
-1. **[Download Minecraftio.exe](https://github.com/rebell0w/minecraftio/releases/latest/download/Minecraftio.exe)** and put it where you like.
+1. **[Download Smeltio.exe](https://github.com/rebell0w/smeltio/releases/latest/download/Smeltio.exe)** and put it where you like.
 2. Open it and press **Install**. It gets the mods and sets up Minecraft for you. That is about 75 MB, and the NeoForge mod loader on top.
-3. Minecraft's own launcher opens with *Minecraftio* selected. Press **Play** there.
+3. Minecraft's own launcher opens with *Smeltio* selected. Press **Play** there.
 4. Create a **new world**. Minecraft shows a notice about experimental settings: press **Yes**, that is normal for packs with their own worlds.
 
 Windows may say it does not know this program, because it is not signed. Choose *More info*, then *Run anyway*.
@@ -40,7 +40,7 @@ These come straight from their own pages on Modrinth. Thanks to everyone who mak
 
 [Create](https://modrinth.com/mod/create), [Create Crafts & Additions](https://modrinth.com/mod/createaddition), [Immersive Engineering](https://modrinth.com/mod/immersiveengineering), [Mekanism](https://modrinth.com/mod/mekanism), [Mekanism Generators](https://modrinth.com/mod/mekanism-generators), [Ad Astra](https://modrinth.com/mod/ad-astra), [JEI](https://modrinth.com/mod/jei), [Jade](https://modrinth.com/mod/jade), [JourneyMap](https://modrinth.com/mod/journeymap), [Sodium](https://modrinth.com/mod/sodium), [FerriteCore](https://modrinth.com/mod/ferrite-core), [ModernFix](https://modrinth.com/mod/modernfix), [Curios](https://modrinth.com/mod/curios), [Mouse Tweaks](https://modrinth.com/mod/mouse-tweaks), [AppleSkin](https://modrinth.com/mod/appleskin), [Resourceful Lib](https://modrinth.com/mod/resourceful-lib), [Resourceful Config](https://modrinth.com/mod/resourceful-config), [Common Storage Lib](https://modrinth.com/mod/common-storage-lib), [Athena](https://modrinth.com/mod/athena-ctm).
 
-The machines, worlds, creatures and story of Minecraftio are original.
+The machines, worlds, creatures and story of Smeltio are original.
 
 **Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft**, and not connected to the makers of any other game.
 

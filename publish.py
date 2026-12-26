@@ -25,7 +25,7 @@ import build
 
 HERE = Path(__file__).parent
 FOLDERS = ("mods", "config", "shaderpacks", "resourcepacks")
-OURS = ("mods/minecraftio-", "config/")  # everything else belongs to somebody else and is fetched from Modrinth
+OURS = ("mods/smeltio-", "config/")  # everything else belongs to somebody else and is fetched from Modrinth
 GH = shutil.which("gh") or "C:/Program Files/GitHub CLI/gh.exe"
 
 
@@ -39,7 +39,7 @@ def digest(path, kind="sha256"):
 
 
 def fetch(url):
-    return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "minecraftio-publish/1"}), timeout=30).read()
+    return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "smeltio-publish/1"}), timeout=30).read()
 
 
 def gh(*args):
@@ -140,7 +140,7 @@ def plan(client, last, place, version, neoforge, address, work, link=modrinth):
 
     old, code = last.get("launcher", {}), build.source()
     launcher = {"version": old.get("version", 0) + (old.get("source") != code), "source": code}
-    exe = Path(build.build(work / "Minecraftio.exe", launcher["version"]))
+    exe = Path(build.build(work / "Smeltio.exe", launcher["version"]))
     launcher |= {"sha256": digest(exe), "size": exe.stat().st_size, "url": place.url(number, exe.name)}
     upload.append(exe)  # always, so that the link to the newest one keeps working
 
@@ -185,7 +185,7 @@ def serve(pack, server, build_number):
         if (server / folder).exists():
             shutil.copytree(server / folder, backup / folder, ignore=shutil.ignore_patterns("session.lock"))
     note = server / "published.json"
-    before = json.loads(note.read_text("utf-8")) if note.exists() else [jar.name for jar in (server / "mods").glob("minecraftio-*.jar")]
+    before = json.loads(note.read_text("utf-8")) if note.exists() else [jar.name for jar in (server / "mods").glob("smeltio-*.jar")]
     now = [jar.name for jar in (pack / "mods").glob("*.jar")]
     (server / "mods").mkdir(exist_ok=True)
     for name in before:
@@ -206,13 +206,13 @@ def main():
     settings = json.loads((HERE / "publish.json").read_text("utf-8"))
     game, server = Path(settings["game"]), Path(settings["server_folder"]) if settings["server_folder"] else None
     client = game / "build/client"
-    jars = list((client / "mods").glob("minecraftio-*.jar"))
+    jars = list((client / "mods").glob("smeltio-*.jar"))
     if len(jars) != 1:
-        raise Stop(f"There should be exactly one minecraftio mod in {client / 'mods'}, there are {len(jars)}. Build the pack again.")
+        raise Stop(f"There should be exactly one smeltio mod in {client / 'mods'}, there are {len(jars)}. Build the pack again.")
     made = jars[0].stat().st_mtime
-    version = re.fullmatch(r"minecraftio-(.+)\.jar", jars[0].name)[1]
+    version = re.fullmatch(r"smeltio-(.+)\.jar", jars[0].name)[1]
     neoforge = re.search(r"^neo_version=(\S+)", (game / "gradle.properties").read_text("utf-8"), re.M)[1]
-    print(f"MINECRAFTIO {version}, built {time.strftime('%d %B %H:%M', time.localtime(made))}")
+    print(f"SMELTIO {version}, built {time.strftime('%d %B %H:%M', time.localtime(made))}")
     if any(path.stat().st_mtime > made for path in (game / "src/main").rglob("*") if path.is_file()):
         print("Note: the code has changed since then. Those changes are not in this update until the pack is built again.")
     place = GitHub(settings["repo"])
