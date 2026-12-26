@@ -29,7 +29,7 @@ The [guide](GUIDE.md) has the rest.
 
 | | |
 |---|---|
-| ![The works](art/works.jpg) | ![The railway](art/railway.jpg) |
+| ![The works](art/factory.jpg) | ![The railway](art/railway.jpg) |
 | ![Belts and arms](art/lines.jpg) | ![The Chirr](art/chirr.jpg) |
 
 This is an early release. Tell us what is too hard, too slow or broken.
