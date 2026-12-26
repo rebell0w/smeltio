@@ -1,8 +1,10 @@
-"""Sends the pack as it is in build/client to everybody who has the launcher.
+"""Sends the pack as it is in build/client to everybody who has the launcher, and build/server to the server.
 
 "Publish update.bat" runs this. Settings are in publish.json. What it does, in this order:
   1. compares build/client with what was published last,
-  2. puts the changed files in a new GitHub release, which stays hidden until it is complete.
+  2. waits until the server is stopped,
+  3. puts the changed files in a new GitHub release, which stays hidden until it is complete,
+  4. copies the new mods to the server folder, after a backup.
 The pack is built before that, in its own project: gradlew jar, then python tools/pack.py.
 """
 import datetime
@@ -165,9 +167,44 @@ def changes(last, manifest):
     return lines
 
 
+def running(server):
+    """Java keeps its mods open, and Windows does not let an open one be renamed."""
+    for jar in (server / "mods").glob("*.jar"):
+        try:
+            os.rename(jar, jar)
+        except OSError:
+            return True
+    return False
+
+
+def serve(pack, server, build_number):
+    """Gives the server the same mods. Mods that are only the server's stay."""
+    backup = server / "backups" / f"before-update-{build_number}-{time.strftime('%Y%m%d-%H%M%S')}"
+    backup.mkdir(parents=True)
+    for folder in ("mods", "world"):
+        if (server / folder).exists():
+            shutil.copytree(server / folder, backup / folder, ignore=shutil.ignore_patterns("session.lock"))
+    note = server / "published.json"
+    before = json.loads(note.read_text("utf-8")) if note.exists() else [jar.name for jar in (server / "mods").glob("minecraftio-*.jar")]
+    now = [jar.name for jar in (pack / "mods").glob("*.jar")]
+    (server / "mods").mkdir(exist_ok=True)
+    for name in before:
+        if name not in now:
+            (server / "mods" / name).unlink(missing_ok=True)
+    for name in now:
+        shutil.copy(pack / "mods" / name, server / "mods" / name)
+    for path in (pack / "config").rglob("*"):
+        to = server / "config" / path.relative_to(pack / "config")
+        if path.is_file() and not (to.exists() and to.stat().st_size == path.stat().st_size and digest(to) == digest(path)):
+            to.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(path, to)
+    note.write_text(json.dumps(now), "utf-8")
+    return backup
+
+
 def main():
     settings = json.loads((HERE / "publish.json").read_text("utf-8"))
-    game = Path(settings["game"])
+    game, server = Path(settings["game"]), Path(settings["server_folder"]) if settings["server_folder"] else None
     client = game / "build/client"
     jars = list((client / "mods").glob("minecraftio-*.jar"))
     if len(jars) != 1:
@@ -183,19 +220,28 @@ def main():
     last = place.last()
     with tempfile.TemporaryDirectory(dir=game / "build") as work:  # same drive, so big files need no copy
         work = Path(work)
-        manifest, files = plan(client, last, place, version, neoforge, settings["server_address"], work)
+        manifest, files = plan(client, last, place, version, neoforge, settings["server_address"] or last.get("server", ""), work)
         what = changes(last, manifest)
-        if not what:
-            raise Stop("Everybody has this version already.")
-        print("\nIn this update:\n  " + "\n  ".join(what))
-        print(f"To upload: {sum(f.stat().st_size for f in files) / 1e6:.0f} MB")
-        news = input("\nWhat is new, in a sentence or two (players see this in the launcher, empty for nothing):\n> ").strip()
-        if input("Go ahead? [y/n] ").strip().lower() != "y":
+        if what:
+            print("\nIn this update:\n  " + "\n  ".join(what))
+            print(f"To upload: {sum(f.stat().st_size for f in files) / 1e6:.0f} MB")
+            news = input("\nWhat is new, in a sentence or two (players see this in the launcher, empty for nothing):\n> ").strip()
+        else:
+            print("\nEverybody has this version already.")
+        if server and input(f"Also update the server in {server}? [y/n] ").strip().lower() != "y":
+            server = None
+        if not (what or server) or input("Go ahead? [y/n] ").strip().lower() != "y":
             raise Stop("Nothing was changed.")
-        files.append(write(manifest, news, work))
-        print("Uploading...")
-        place.put(manifest["build"], f"{version} (update {manifest['build']})", news or "Small changes.", files)
-        print("Published. Open launchers get it within five minutes, all others when they are started.")
+        while server and running(server):
+            input("The server is still running. Type stop in its window, wait until it has closed, then press Enter here.")
+        if what:
+            files.append(write(manifest, news, work))
+            print("Uploading...")
+            place.put(manifest["build"], f"{version} (update {manifest['build']})", news or "Small changes.", files)
+            print("Published. Open launchers get it within five minutes, all others when they are started.")
+        if server:
+            backup = serve(game / "build/server", server, manifest["build"] if what else last["build"])
+            print(f"The server has it too. The old mods and a copy of the world are in {backup}\nStart the server again when you like.")
 
 
 if __name__ == "__main__":

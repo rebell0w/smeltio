@@ -16,7 +16,7 @@ import build
 import publish
 
 ROOT = Path(tempfile.mkdtemp(prefix="minecraftio-test-"))
-CLIENT, WEB, HOME, MC = (ROOT / name for name in ("client", "web", "home", "minecraft"))
+CLIENT, WEB, HOME, MC, SERVER = (ROOT / name for name in ("client", "web", "home", "minecraft", "server"))
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -188,6 +188,18 @@ send("2", f"127.0.0.2:{listener.getsockname()[1]}")
 code, log = start("--prepare")
 assert "server 3/20" in log and near.encode() in (HOME / "game/servers.dat").read_bytes(), log
 build.source = real
+
+# the server folder
+for path, words in {"mods/minecraftio-1.jar": "one", "mods/admin.jar": "mine", "world/level.dat": "world", "server.properties": "port"}.items():
+    put(path, words, SERVER)
+put("mods/minecraftio-2.jar", "two", ROOT / "pack")
+put("config/far.sqlite", "far", ROOT / "pack")
+assert not publish.running(SERVER)
+backup = publish.serve(ROOT / "pack", SERVER, 5)
+assert sorted(p.name for p in (SERVER / "mods").iterdir()) == ["admin.jar", "minecraftio-2.jar"] and (SERVER / "server.properties").read_text() == "port"
+assert (backup / "world/level.dat").read_text() == "world" and (backup / "mods/minecraftio-1.jar").read_text() == "one"
+with open(SERVER / "mods/admin.jar"):
+    assert publish.running(SERVER)
 
 web.shutdown()
 shutil.rmtree(ROOT, ignore_errors=True)

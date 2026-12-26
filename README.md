@@ -46,7 +46,8 @@ The machines, worlds, creatures and story of Minecraftio are original.
 
 ## For the person who runs it
 
-- `Publish update.bat` sends the newest build of the pack to everybody. It shows what will change and asks before it does anything.
-- `publish.json` says where the pack is built. `server_address` puts a server into everybody's list, for when there is one.
+- `Publish update.bat` sends the newest build of the pack to everybody and to the server. It shows what will change and asks before it does anything.
+- `Host server.bat` runs the server on this PC, opens its port on the router (UPnP) and tells every launcher the address, also when it changes. Type `stop` to end it, and the port is closed again.
+- `publish.json` says where the pack and the server folder are. `server_address` is only for a server that runs somewhere else.
 - `python test.py` checks installing and updating from start to finish without touching GitHub or Minecraft.
 - Keep the old releases. Files that did not change are still downloaded from them.
