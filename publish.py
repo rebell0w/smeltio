@@ -168,12 +168,13 @@ def changes(last, manifest):
 
 
 def running(server):
-    """Java keeps its mods open, and Windows does not let an open one be renamed."""
-    for jar in (server / "mods").glob("*.jar"):
-        try:
-            os.rename(jar, jar)
-        except OSError:
-            return True
+    """The game locks this file for as long as it has the world open. Its mods can be renamed all the same."""
+    lock = server / "world/session.lock"
+    try:
+        if lock.exists():
+            lock.read_bytes()
+    except OSError:
+        return True
     return False
 
 

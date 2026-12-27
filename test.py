@@ -205,7 +205,12 @@ assert not publish.running(SERVER)
 backup = publish.serve(ROOT / "pack", SERVER, 5)
 assert sorted(p.name for p in (SERVER / "mods").iterdir()) == ["admin.jar", "smeltio-2.jar"] and (SERVER / "server.properties").read_text() == "port"
 assert (backup / "world/level.dat").read_text() == "world" and (backup / "mods/smeltio-1.jar").read_text() == "one"
-with open(SERVER / "mods/admin.jar"):
+import msvcrt
+(SERVER / "world").mkdir(exist_ok=True)
+(SERVER / "world/session.lock").write_bytes(b"lock")
+assert not publish.running(SERVER)
+with open(SERVER / "world/session.lock", "r+b") as held:  # as the game holds it
+    msvcrt.locking(held.fileno(), msvcrt.LK_NBLCK, 4)
     assert publish.running(SERVER)
 
 web.shutdown()
