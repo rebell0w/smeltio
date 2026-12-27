@@ -23,7 +23,7 @@ Your other Minecraft worlds and settings are not touched. The game has its own f
 
 ## In the game
 
-**K** quest book · **Y** research · **O** make things by hand · **I** what your works makes, and how far its smoke reaches
+**K** quest book · **Y** research · **O** make things by hand · **I** what your works makes, and how far its smoke reaches · hold **Z** to look closer
 
 The [guide](GUIDE.md) has the rest.
 
@@ -38,7 +38,7 @@ This is an early release. Tell us what is too hard, too slow or broken.
 
 These come straight from their own pages on Modrinth. Thanks to everyone who makes them.
 
-[Create](https://modrinth.com/mod/create), [Create Crafts & Additions](https://modrinth.com/mod/createaddition), [Immersive Engineering](https://modrinth.com/mod/immersiveengineering), [Mekanism](https://modrinth.com/mod/mekanism), [Mekanism Generators](https://modrinth.com/mod/mekanism-generators), [Ad Astra](https://modrinth.com/mod/ad-astra), [JEI](https://modrinth.com/mod/jei), [Jade](https://modrinth.com/mod/jade), [JourneyMap](https://modrinth.com/mod/journeymap), [Sodium](https://modrinth.com/mod/sodium), [FerriteCore](https://modrinth.com/mod/ferrite-core), [ModernFix](https://modrinth.com/mod/modernfix), [Curios](https://modrinth.com/mod/curios), [Mouse Tweaks](https://modrinth.com/mod/mouse-tweaks), [AppleSkin](https://modrinth.com/mod/appleskin), [Resourceful Lib](https://modrinth.com/mod/resourceful-lib), [Resourceful Config](https://modrinth.com/mod/resourceful-config), [Common Storage Lib](https://modrinth.com/mod/common-storage-lib), [Athena](https://modrinth.com/mod/athena-ctm).
+[Create](https://modrinth.com/mod/create), [Create Crafts & Additions](https://modrinth.com/mod/createaddition), [Immersive Engineering](https://modrinth.com/mod/immersiveengineering), [Mekanism](https://modrinth.com/mod/mekanism), [Mekanism Generators](https://modrinth.com/mod/mekanism-generators), [Ad Astra](https://modrinth.com/mod/ad-astra), [JEI](https://modrinth.com/mod/jei), [Jade](https://modrinth.com/mod/jade), [JourneyMap](https://modrinth.com/mod/journeymap), [Sodium](https://modrinth.com/mod/sodium), [FerriteCore](https://modrinth.com/mod/ferrite-core), [ModernFix](https://modrinth.com/mod/modernfix), [Curios](https://modrinth.com/mod/curios), [Mouse Tweaks](https://modrinth.com/mod/mouse-tweaks), [AppleSkin](https://modrinth.com/mod/appleskin), [Resourceful Lib](https://modrinth.com/mod/resourceful-lib), [Resourceful Config](https://modrinth.com/mod/resourceful-config), [Common Storage Lib](https://modrinth.com/mod/common-storage-lib), [Athena](https://modrinth.com/mod/athena-ctm), [Just Zoom](https://modrinth.com/mod/just-zoom), [Konkrete](https://modrinth.com/mod/konkrete).
 
 The machines, worlds, creatures and story of Smeltio are original.
 

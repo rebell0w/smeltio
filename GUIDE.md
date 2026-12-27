@@ -43,6 +43,7 @@ Make these by hand at first, later in an Assembler:
 - **Dried kelp**: teal fronds in a furnace. **Hemp seeds**: two wheat seeds and a string.
 - A coilwood log counts as stripped wood: click one with andesite alloy to make a casing, or put both into any crafting grid.
 - **Redstone**: a new world has one field of it 120 to 170 blocks from its middle, in rare worlds a little further. Sneak and click with the Ore Needle until it says redstone. In worlds from before 0.10.0 it can be a few hundred blocks away; some also lies deep in the rock where nobody has walked yet.
+- **What monsters used to drop**: vanilla's monsters are gone, only the Chirr are left. Ender pearl: hive resin with an amethyst shard on each side. Blaze rod: a gold ingot, hive resin and two gunpowder. Bone: eight bone meal in a ring. Blaze Burner: an empty one and a blaze rod.
 
 ## Work by hand
 - **O**, or *Make...* beside your pockets, shows what you can make right now. Press *Can make* to see everything there is.
@@ -74,9 +75,11 @@ Machines stand on their real footprint: an assembler is 3 by 3, a refinery 5 by 
 
 ## Power
 - **Wire Posts, Iron Poles, Pylons and Substations** hang their wires by themselves when they stand near enough. Each feeds a square around it. Click one and then another with a Wire Spool to hang a line by hand, or to take it down.
-- With too little power every machine slows down by the same share. **Power Banks** help over the night. Click any pole to see what is made and asked for.
+- With too little power every machine slows down by the same share. **Power Banks** help over the night. Click any pole for the window of its net: how much of what is asked for is met, what is made and stored, and curves from five seconds to fifty hours for every kind of machine. Click a machine in the list to see its line alone.
 
 ## When something stands still
+- **Click any machine**: its menu says whether it works and why not, and shows its power, what lies in it and its modules. With fuel or slugs in hand a click still loads it at once.
+- **Hold Z** to look closer; the mouse wheel changes how close.
 - **A sign over a machine** means somebody has to come: no power, no fuel, no ammunition, nothing left to mine, frozen, the wrong liquid, or nothing chosen. Look at any machine that stands still and the reason is written below the crosshair. Missing goods and full outputs get no sign, since they mend themselves once the belts run.
 - **The bell** rings when the Chirr bite into something of yours, when something falls, and when a turret has bugs before it and cannot fire. A line in the corner says what and how far, and an arrow points there from where you look.
 - **The Lookout** looks over the land 14 chunks round it, one chunk after the other, as long as it has power. Hives and ore fields it finds stand on the Smoke page of the ledger, and it rings when a pack is on its way.
@@ -93,6 +96,7 @@ Machines stand on their real footprint: an assembler is 3 by 3, a refinery 5 by 
 - Set a **Locomotive** on it, then wagons behind: **cargo** (40 places, up to twelve arms), **tank** (50,000, up to three pumps a side) and later the **Gun Wagon**. Better fuel pulls harder.
 - Step into the cab and steer with the walking keys. Left and right choose the way at points.
 - For trains that run themselves, name **Train Stops** and give the train its orders (sneak and click it): where to go, and until when to stay.
+- **Interrupts**, once the Dispatch Office is known: conditions under which a train goes somewhere else before it goes on with its orders. *Cargo* with a star means any cargo, and a star in the name of the station stands for the name of that cargo: with one interrupt every train finds the right place for what it carries. They also cut in when the next station is full or out of reach, or when fuel runs low.
 - **Rail Signals** stand at the right hand of the track and let one train at a time into the part behind them. Put a **Chain Signal** before a junction and plain signals after it. With a signal in your hand every section shows in its own colour, broad where a train is. A white arrow shows which way the signal you are about to set lets trains go; a white frame across the track is where a second one opens it both ways; a red frame means a signal that divides nothing.
 - The **Dispatch Desk** shows every train on one board. Trains keep running where nobody is.
 - Whoever stands on the track gets hit. Bugs bite through track that is in their way.
@@ -101,7 +105,7 @@ Machines stand on their real footprint: an assembler is 3 by 3, a refinery 5 by 
 - **Belts** have two lanes and carry 15, 30, 45 or 60 things a second. A belt that runs into the side of another fills its near lane; arms set things on the far lane. A redstone signal holds a belt still, a comparator reads it. Belts climb or drop one block by themselves. **Tunnels** come with every belt and pass under 4, 6, 8 or 10 blocks.
 - **Bulk Arms** carry up to 12 things, **Stack Arms** up to 16 and stack them on the belt, up to four high.
 - Two **Belt Dividers** side by side become one over two belts and share evenly. Click a half with a thing: it comes out only there. Click its front or back half with an empty hand: that side goes first, out or in.
-- **Arms** take from behind and set down in front; click one with an item and it moves only that.
+- **Arms** take from behind and set down in front; click one and put up to five things in its list, and it moves only those.
 - **Plants**: open one, choose a recipe. What they make in fluids leaves by the ports. A full tank stops everything: use up, crack or burn what is too much.
 - **Crates, hubs, pads**: sneak and click with a thing to ask for that many.
 - **Drones** need power in the dock and, for plans, the blocks in a crate within reach.
