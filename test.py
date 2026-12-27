@@ -175,6 +175,15 @@ code, log = start("--prepare")
 assert code == 0 and "server 3/20" in log, log
 text = lambda s: struct.pack(">H", len(s)) + s.encode()
 assert (HOME / "game/servers.dat").read_bytes() == b"\x0a\0\0\x09" + text("servers") + b"\x0a\0\0\0\x01\x08" + text("ip") + text(first) + b"\x08" + text("name") + text("Smeltio") + b"\0\0"
+
+# a list the game wrote before there was a server, empty or not, gets it too, and only once
+ours = b"\x08" + text("ip") + text(first) + b"\x08" + text("name") + text("Smeltio") + b"\0"
+theirs = b"\x08" + text("ip") + text("a.example.org") + b"\0"
+for before, after in ((b"\0\0\0\0\0", b"\x0a\0\0\0\x01" + ours), (b"\x0a\0\0\0\x01" + theirs, b"\x0a\0\0\0\x02" + ours + theirs), (b"\x0a\0\0\0\x01" + ours, b"\x0a\0\0\0\x01" + ours)):
+    (HOME / "game/servers.dat").write_bytes(b"\x0a\0\0\x09" + text("servers") + before + b"\0")
+    (HOME / "server.txt").unlink()
+    code, log = start("--prepare")
+    assert (HOME / "game/servers.dat").read_bytes() == b"\x0a\0\0\x09" + text("servers") + after + b"\0", log
 kept = json.loads((MC / "launcher_profiles.json").read_text("utf-8"))
 assert set(kept["profiles"]) == {"a", "smeltio"} and set(json.loads((MC / "launcher_profiles_microsoft_store.json").read_text("utf-8"))["profiles"]) == {"b", "smeltio"}, kept
 assert kept["settings"] == {"x": [1, True, None, 2.5]} and kept["profiles"]["a"]["name"] == "Größe <1>" and kept["profiles"]["smeltio"]["gameDir"] == str(HOME / "game"), kept

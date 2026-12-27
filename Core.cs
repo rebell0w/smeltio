@@ -316,18 +316,21 @@ partial class Core
         string old = File.Exists(noted) ? File.ReadAllText(noted) : "";
         // Once known to be the PC that hosts, it stays so while the server is off.
         if (Ping(address) == null && (old == near || Ping(near) != null)) address = near;
-        if (!File.Exists(file))
+        byte[] entry = new byte[] { 8 }.Concat(Nbt("ip")).Concat(Nbt(address)).Concat(new byte[] { 8 }).Concat(Nbt("name")).Concat(Nbt("Smeltio")).Concat(new byte[] { 0 }).ToArray();
+        byte[] head = new byte[] { 10, 0, 0, 9 }.Concat(Nbt("servers")).ToArray();
+        if (!File.Exists(file)) File.WriteAllBytes(file, head.Concat(new byte[] { 10, 0, 0, 0, 1 }).Concat(entry).Concat(new byte[] { 0 }).ToArray());
+        else if (old == "")
         {
-            var made = new List<byte> { 10, 0, 0, 9 };
-            made.AddRange(Nbt("servers"));
-            made.AddRange(new byte[] { 10, 0, 0, 0, 1, 8 });
-            made.AddRange(Nbt("ip").Concat(Nbt(address)));
-            made.Add(8);
-            made.AddRange(Nbt("name").Concat(Nbt("Smeltio")));
-            made.AddRange(new byte[] { 0, 0 });
-            File.WriteAllBytes(file, made.ToArray());
+            // The game was started before there was a server, and has written a list of its own: ours goes in front.
+            byte[] all = File.ReadAllBytes(file);
+            int at = head.Length;
+            if (all.Length > at + 5 && all.Take(at).SequenceEqual(head) && !Encoding.UTF8.GetString(all).Contains(address))
+            {
+                int count = (all[at + 1] << 24 | all[at + 2] << 16 | all[at + 3] << 8 | all[at + 4]) + 1;
+                File.WriteAllBytes(file, head.Concat(new byte[] { 10, (byte)(count >> 24), (byte)(count >> 16), (byte)(count >> 8), (byte)count }).Concat(entry).Concat(all.Skip(at + 5)).ToArray());
+            }
         }
-        else if (old != "" && old != address)
+        else if (old != address)
         {
             // Texts carry their own length and nothing around them counts bytes, so one can be swapped for another.
             byte[] all = File.ReadAllBytes(file), was = Nbt("ip").Concat(Nbt(old)).ToArray(), now = Nbt("ip").Concat(Nbt(address)).ToArray();
