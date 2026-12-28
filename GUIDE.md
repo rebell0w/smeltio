@@ -6,7 +6,7 @@ A factory modpack for Minecraft 1.21.1 (NeoForge). An original game: its own sto
 
 Press **K** for the quest book: 111 quests through the twenty stages, each with a reward, and a manual of 15 pages. Goals tick themselves off. They count for the whole colony, and every player gets each reward once.
 
-Press **Y** for the research chart: 126 subjects, 12 kinds of dossier, your own order. A locked thing has no recipe until you research it. JEI shows every recipe, also those of the plants. Point at a machine for its one-line manual.
+Press **Y** for the research chart: 126 subjects, 12 kinds of dossier, your own order. A locked thing has no recipe until you research it; point at it, and it says what to research. JEI shows every recipe, also those of the plants. Point at a machine for its one-line manual.
 
 Press **O** to work by hand: choose a thing and your hands make it, all its parts first, out of what you carry. You can walk, mine and fight meanwhile.
 
@@ -17,17 +17,17 @@ Press **I** for the ledger: what the works makes and uses up, which machines sta
 |---|---|---|
 | 1 | Landing | A pistol, a Steam Drill, a furnace and an **Ore Needle** out of the lander. The needle points to the nearest field of any ore. Field Kilns. Ore lies in **veins**: flat fields, richest in the middle, richer the further out. |
 | 2 | Steam | Shore Pump, Boiler, Steam Engines and the posts that carry their power, Drafting Table, first Assembler, Haul Belts and Loader Arms, Slug Turret. |
-| 3 | Haulage | Steel, Derricks, Line Belts, dividers and tunnels (4, 6, 8 or 10 blocks underground, by the belt), Quick and Long Arms, **railways**, overhead power lines, the armoured Steam Buggy. |
+| 3 | Haulage | Steel, Electric Drills, Energized Smelters, Line Belts, dividers and tunnels (4, 6, 8 or 10 blocks underground, by the belt), Quick and Long Arms, **railways**, overhead power lines, the armoured Steam Buggy. |
 | 4 | Watch | Rattler, scatter gun, grenades, riveted armour, mines, gates, better slugs, faster and harder guns, the **Lookout** on its mast. |
 | 5 | Oil | **Pumpjack** on a seep, **Refinery**, **Chemical Plant**: heavy oil, light oil, gas, cracking, plastic, sulfur, acid, cells. Arc and Flame Turrets, rocket tube. |
 | 6 | Drones | **Drone Dock** with haulers and builders; giver, store, asker and buffer crates; **Blueprints**; whatever is broken gets rebuilt. **Tally Post** switches machines by stock, and a redstone signal stops any of them. **Escort Pods**: three small armed drones that circle you. |
-| 7 | Production | Speed, thrift and yield modules in three marks, **Relay Masts** that share them. Arc Kilns. |
+| 7 | Production | Speed, thrift and yield modules in three marks, **Relay Masts** that share them. Electric Furnaces. |
 | 8 | High technology | Lubricant, motors, light frames, logic cores, the powered suit, Lance Turret, the Siege Crawler (a steam tank). |
 | 9 | Atom | **Isotope Drum**, breeding, fission, uranium slugs, atomic shells. |
 | 10 | Launch | **Rocket Silo**: forty sections and 2 million FE. The first satellite is the first great victory. |
 | 11 | Orbit | A Platform Core founds a **platform**: build it out with deck, cargo bays, Rock Catchers and crushers. **Landing Pads** receive its freight. |
 | 12 | Flight | **Thrusters**, fuel and oxidiser, a route the platform flies by itself, and the rocks in its way. |
-| 13 | Saltmere | Wolfram, flux, the **Crucible** that casts from the melt, the Great Derrick, Glide Belts, Thunderer guns. Brine that burns, noons that set bare heads alight, Tide Wardens. |
+| 13 | Saltmere | Wolfram, flux, the **Crucible** that casts from the melt, the Great Electric Drill, Glide Belts, Thunderer guns. Brine that burns, noons that set bare heads alight, Tide Wardens. |
 | 14 | The Shelves | Everything out of wreck scrap by the **Breaker**; **Coil Works**; grades from plain to heirloom; lightning that burns out machines unless a **Storm Rod** catches it. |
 | 15 | Gossamer | Velvet plum and jelly pod, **Farm Towers**, **Biovats** that eat feed. What grows there spoils. Picking it wakes the walkers in the egg rafts. |
 | 16 | Joined works | Subjects that need the dossiers of several worlds: volley turrets, third marks, the Strider. |
@@ -53,7 +53,8 @@ Make these by hand at first, later in an Assembler:
 
 ## Fire
 - **Field Kiln** (2 by 2, no research): twice as fast as a furnace on half the coal. Arms fill it from any side.
-- **Arc Kiln** (3 by 3): four times as fast as a furnace, 120 FE a tick, no smoke, two modules. *Kiln Linings* make both faster and can be repeated.
+- **Energized Smelter**: a small electric furnace. Research *Energized Smelting*.
+- **Electric Furnace** (3 by 3): four times as fast as a furnace, 120 FE a tick, no smoke, two modules. *Kiln Linings* make both faster and can be repeated.
 
 ## Machines take room
 Machines stand on their real footprint: an assembler is 3 by 3, a refinery 5 by 5 and seven high, the rocket silo 9 by 9 and eighteen high. A thing that does not fit tells you how much room it wants. Breaking any part takes the whole machine down. Ports show where pipes join. Arms and belts serve any side.
