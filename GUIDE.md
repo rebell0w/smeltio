@@ -75,7 +75,7 @@ Machines stand on their real footprint: an assembler is 3 by 3, a refinery 5 by 
 - Power begins with a **Shore Pump** at the water, a **Boiler** with something to burn, and **Steam Engines** behind it. Later the pile heats exchangers that drive turbines.
 
 ## Power
-- **Wire Posts, Iron Poles, Pylons and Substations** hang their wires by themselves when they stand near enough. Each feeds a square around it. Click one and then another with a Wire Spool to hang a line by hand, or to take it down.
+- **Wire Posts, Iron Poles, Pylons and Substations** hang their wires by themselves when they stand near enough. With one in your hand, a line on the ground shows how far that is; the wire you see is green where it reaches and red where it does not. Each feeds a square around it. Click one and then another with a Wire Spool to hang a line by hand, or to take it down.
 - With too little power every machine slows down by the same share. **Power Banks** help over the night. Click any pole for the window of its net: how much of what is asked for is met, what is made and stored, and curves from five seconds to fifty hours for every kind of machine. Click a machine in the list to see its line alone.
 
 ## When something stands still
