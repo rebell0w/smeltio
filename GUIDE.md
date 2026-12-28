@@ -57,7 +57,7 @@ Make these by hand at first, later in an Assembler:
 - **Electric Furnace** (3 by 3): four times as fast as a furnace, 120 FE a tick, no smoke, two modules. *Kiln Linings* make both faster and can be repeated.
 
 ## Machines take room
-Machines stand on their real footprint: an assembler is 3 by 3, a refinery 5 by 5 and seven high, the rocket silo 9 by 9 and eighteen high. A thing that does not fit tells you how much room it wants. Breaking any part takes the whole machine down. With a machine, belt, arm, gate, underground pipe or blueprint in your hand, **R** turns it before you place it; the outline or the arrow shows how it will stand (a blueprint only tells you by how much it is turned). Ports show where pipes join. Arms and belts serve any side.
+Machines stand on their real footprint: an assembler is 3 by 3, a refinery 5 by 5 and seven high, the rocket silo 9 by 9 and eighteen high. A thing that does not fit tells you how much room it wants. Breaking any part takes the whole machine down. With a machine, belt, arm, gate, underground pipe or blueprint in your hand, you see it standing there, thin as glass, and red where it does not fit. A white arrow shows its front or the way it runs, blue arrows where things go in, amber ones where they come out. **R** turns it before you place it (a blueprint only tells you by how much it is turned). Ports show where pipes join. Arms and belts serve any side.
 
 ## Research
 - **Drafting Tables** turn dossiers into knowledge. Bring them by belt and arm. All tables work on the same subject, so ten tables are ten times as fast. Power makes a table three times as fast, and each takes two modules.
