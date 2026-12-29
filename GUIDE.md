@@ -72,7 +72,7 @@ Machines stand on their real footprint: an assembler is 3 by 3, a refinery 5 by 
 
 ## Water, steam and oil
 - **Pipes** join by themselves and hold one liquid each. A **Line Pump** pushes on over long ways, a **Sunk Pipe** goes under up to nine blocks, a **Tank** evens things out.
-- Power begins with a **Shore Pump** at the water, a **Boiler** with something to burn, and **Steam Engines** behind it. Later the pile heats exchangers that drive turbines.
+- Power begins with a **Shore Pump** at the water, a **Boiler** with something to burn, and **Steam Engines** behind it: a pipe from the pump into a side of the boiler, an engine against its back, and a **Wire Post** with the engine and your machines in its square. Later the pile heats exchangers that drive turbines.
 
 ## Power
 - **Wire Posts, Iron Poles, Pylons and Substations** hang their wires by themselves when they stand near enough. With one in your hand, a line on the ground shows how far that is; the wire you see is green where it reaches and red where it does not. Each feeds a square around it. Click one and then another with a Wire Spool to hang a line by hand, or to take it down.
@@ -108,7 +108,7 @@ Machines stand on their real footprint: an assembler is 3 by 3, a refinery 5 by 
 - Two **Belt Dividers** side by side become one over two belts and share evenly. Click a half with a thing: it comes out only there. Click its front or back half with an empty hand: that side goes first, out or in.
 - **Arms** take from behind and set down in front; click one and put up to five things in its list, and it moves only those.
 - **Plants**: open one, choose a recipe. What they make in fluids leaves by the ports. A full tank stops everything: use up, crack or burn what is too much.
-- **Crates, hubs, pads**: sneak and click with a thing to ask for that many.
+- **Crates**: click with a thing to ask for that many. **Hubs, pads**: sneak and click with it.
 - **Drones** need power in the dock and, for plans, the blocks in a crate within reach.
 - **Smoke** spreads from chunk to chunk, kills greenery and lays scum on water. Boilers are the worst, then drills; better assemblers smoke less. Trees take up the most, paving nothing. Scrubbers, solar power and distance help.
 - **To orbit**: rocket parts in the silo, a Platform Core on board, launch; then load, choose the platform, launch and ride. The hub sends you down again, onto the landing pad if there is one.
